@@ -13,17 +13,19 @@ input,textarea{width:100%;background:var(--card);color:var(--tx);border:1px soli
 label{font-size:12px;color:var(--mut)}.err{color:var(--red);font-size:13px;margin-top:8px}.ok{color:var(--grn);font-size:13px;margin-top:8px}
 .op{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:13px 15px;margin:8px 0;font-family:inherit;font-size:15px;cursor:pointer}.op.on{border-color:var(--gold);color:var(--gold)}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.lb{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}.pb{height:4px;background:var(--bd);border-radius:4px;margin-bottom:16px}.pb div{height:4px;border-radius:4px;background:var(--gold)}
 </style></head><body><div id="a"><p style="margin-top:40vh;text-align:center">Loading…</p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0"></script>
 <script>
 const SB=supabase.createClient("https://mwkralzmajmwglrgewmj.supabase.co","sb_publishable_KW05V_j4nAYbLjcCJE1FrQ_ztXQa7Ac");
-let NEEDPW=/type=(invite|recovery)/.test(location.hash),U=null,P=null,V="login",msg="",ok="",agree=0,F={em:"",fn:"",un:"",np:"",fk:"love",fm:""},AD={p:[],f:[]},prev="home";
+let NEEDPW=/type=(invite|recovery)/.test(location.hash),U=null,P=null,V="login",msg="",ok="",agree=0,F={em:"",fn:"",un:"",np:"",fk:"love",fm:""},AD={p:[],f:[]},prev="home",PL=null,Q0={i:0,goal:"",foc:[],days:"",time:"",eq:[],dw:"",exp:"",more:""},Qs=JSON.parse(JSON.stringify(Q0));
 const $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inp=(id,k,ph,t)=>`<input id="${id}" type="${t||"text"}" placeholder="${ph}" value="${esc(F[k])}" oninput="F.${k}=this.value" autocomplete="off">`;
 const fl=()=>(msg?`<div class="err">${esc(msg)}</div>`:"")+(ok?`<div class="ok">${esc(ok)}</div>`:"");
 async function route(){msg="";ok="";if(!U){V="login";return R()}
 const r=await SB.from("profiles").select("*").eq("id",U.id).maybeSingle();P=r.data;
-if(!P||!P.consent_at)V="onboard";else if(!localStorage.getItem("how-"+U.id))V="how";else V="home";R()}
+if(P&&P.consent_at){const q=await SB.from("plans").select("*").eq("user_id",U.id).maybeSingle();PL=q.data}
+if(!P||!P.consent_at)V="onboard";else if(!localStorage.getItem("how-"+U.id))V="how";else V=PL?"home":"quiz";R()}
 async function login(){F.em=$("em").value;const{data,error}=await SB.auth.signInWithPassword({email:F.em.trim(),password:$("pw").value});
 if(error){msg=(error.message||"Sign-in failed")+". Check your email and password, or use “Forgot password.”";return R()}U=data.user;route()}
 async function forgot(){F.em=$("em").value;if(!F.em.trim()){msg="Enter your email first.";return R()}
@@ -39,12 +41,12 @@ if(error){msg=error.code==="23505"?"That username is taken. Try another.":"Somet
 history.replaceState(null,"",location.pathname);route()}
 async function out(){await SB.auth.signOut();U=null;P=null;V="login";R()}
 function go(v){prev=V;V=v;msg="";ok="";R();scrollTo(0,0)}
-function seen(){localStorage.setItem("how-"+U.id,"1");go("home")}
+function seen(){localStorage.setItem("how-"+U.id,"1");go(PL?"home":"quiz")}
 async function sendFb(){if(!F.fm.trim()){msg="Write a quick note first.";return R()}
 const{error}=await SB.from("feedback").insert({user_id:U.id,kind:F.fk,message:F.fm.trim(),context:{from:prev,ua:navigator.userAgent.slice(0,120)}});
 if(error){msg="Couldn’t send that: "+error.message;return R()}F.fm="";V="home";ok="Thank you. Your note reached Gina.";R()}
 async function admin(){const a=await SB.from("profiles").select("*").order("created_at"),f=await SB.from("feedback").select("*").order("created_at",{ascending:false});
-AD={p:a.data||[],f:f.data||[]};go("admin")}
+const pl=await SB.from("plans").select("*");AD={p:a.data||[],f:f.data||[],pl:pl.data||[]};go("admin")}
 async function st(id,s){await SB.from("feedback").update({status:s}).eq("id",id);admin()}
 const K={bug:"🐞 Something’s broken",love:"👍 This really works for me",problem:"👎 This isn’t working for me"},KE={bug:"🐞",love:"👍",problem:"👎"};
 const HOW=`<div class="card"><b>Two things that help most, outside this app</b><br>👟 <b>Steps:</b> aim for 7,500–10,000 a day. It supports fat loss and building muscle.<br>🥩 <b>Protein:</b> many people building muscle land around 100 g or more a day. Your ideal depends on your body size.<br><span class="mut">Track these in your phone’s health app or a food app, which works better than logging them here. This is general information, not medical advice.</span></div>
@@ -56,7 +58,51 @@ const HOW=`<div class="card"><b>Two things that help most, outside this app</b><
 <div class="card"><b>6 · Streaks and rest weeks.</b> A week counts when you log anything. Mark a rest week anytime and your streak is safe.</div>
 <div class="card"><b>7 · Stop anytime.</b> Finish whenever you need to, and come back within 24 hours to finish a workout.</div>
 <div class="card"><b>8 · This is a trial.</b> The app is new and may have bugs. Your feedback helps shape it. Use the feedback button anytime.</div>`;
-function R(){let h="";
+const QQ=[{k:"goal",q:"What’s your main goal right now?",o:["Build muscle and strength","Lose fat and tone up","Get stronger and feel good","Build a habit I can stick with"]},
+{k:"foc",q:"Where do you want to focus?",sub:"Pick up to 2.",max:2,o:["Arms + shoulders","Back + posture","Core + waist","Lower body + glutes"]},
+{k:"days",q:"How many days a week can you work out?",sub:"Be honest. Any number is a good number.",o:["2 days","3 days","4 days","5 or more","It varies"]},
+{k:"time",q:"How much time do you really have?",o:["5–10 minutes","10–20 minutes","20–30 minutes","30+ minutes"]},
+{k:"eq",q:"What equipment do you have?",sub:"Tap everything that applies.",multi:1,o:["Nothing","Dumbbells","Resistance bands","Sturdy table","Chair or couch","Pull-up bar","Kettlebell"]},
+{k:"exp",q:"Where are you starting from?",o:["New to working out","Coming back after a break","Training regularly"]}];
+const G={"Build muscle and strength":["Moderate reps (8–12) with slow 3–4 second lowers","Progress tempo or weight every 1–2 weeks","Benchmark tests every 4 weeks"],
+"Lose fat and tone up":["Shorter rests (30–45 sec) and a 3–4 day schedule","Daily challenges for extra movement","Benchmarks every 4 weeks to show strength, not just the scale"],
+"Get stronger and feel good":["Balanced plan with stretch and mobility finishers","Gentle progression: add reps before weight","Benchmarks optional"],
+"Build a habit I can stick with":["Express-first, about 10 minutes","Any amount counts, with a 24-hour finish window","Rest weeks that never break your streak"]};
+const SCH={"2 days":"Day 1 and Day 3 each week, alternating which Full day you start with.","3 days":"One of each Full day: Day 1, Day 2, Day 3.","4 days":"Day 1, Day 2, Day 3, plus one Express.","5 or more":"Day 1, Day 2, Day 3, plus two Express days and a rest day.","It varies":"Express whenever you have 10 minutes, and a Full day when you get more time."};
+const LEN={"2 days":"about 18 weeks","3 days":"about 12 weeks","4 days":"about 12 weeks","5 or more":"about 12 weeks","It varies":"self-paced, counted by sessions"};
+const ttl=p=>p.track2?p.track+" + "+p.track2:p.track;
+function qpick(k,v){const q=QQ.find(x=>x.k===k);
+if(q.multi){const a=Qs.eq;if(v==="Nothing")Qs.eq=["Nothing"];else{Qs.eq=a.filter(x=>x!=="Nothing");const j=Qs.eq.indexOf(v);j<0?Qs.eq.push(v):Qs.eq.splice(j,1)}if(!Qs.eq.includes("Dumbbells"))Qs.dw="";R();return}
+if(q.max){const j=Qs.foc.indexOf(v);if(j<0){if(Qs.foc.length<q.max)Qs.foc.push(v)}else Qs.foc.splice(j,1);R();return}
+Qs[k]=v;R();setTimeout(()=>qgo(1),220)}
+function qgo(d){Qs.i=Math.max(0,Qs.i+d);if(Qs.i>=QQ.length){V="plan"}R();scrollTo(0,0)}
+function okq(){const q=QQ[Qs.i];if(q.k==="foc")return Qs.foc.length>0;if(q.k==="eq")return Qs.eq.length>0&&(!Qs.eq.includes("Dumbbells")||!!Qs.dw);return !!Qs[q.k]}
+function sw(t){const e=Qs.eq,h=x=>e.includes(x);
+if(t==="Back + posture")return h("Pull-up bar")?"Rows → pull-ups and rows":h("Sturdy table")?"Rows → inverted rows under the table":h("Dumbbells")?"Rows → dumbbell rows":h("Resistance bands")?"Rows → band rows":"Rows → towel rows on a door, plus Supermans";
+if(t==="Arms + shoulders")return h("Dumbbells")?"Curls and raises → dumbbell versions":h("Resistance bands")?"Curls and raises → band versions":"Curls and raises → backpack or water jug, plus pushup variations";
+if(t==="Core + waist")return h("Dumbbells")||h("Kettlebell")?"Carries → suitcase carries with a weight":"Carries → backpack carries, hands-only twists";
+return h("Dumbbells")||h("Kettlebell")?"Squats and hinges → goblet squats and Romanian deadlifts":h("Chair or couch")?"Squats → step-ups and split squats on a chair":"Squats → bodyweight squats with pauses"}
+function quizHtml(){const q=QQ[Qs.i],sel=x=>q.multi?Qs.eq.includes(x):q.max?Qs.foc.includes(x):Qs[q.k]===x;
+let h=`<div class="pb"><div style="width:${(Qs.i+1)/QQ.length*100}%"></div></div><span class="tag">QUICK QUIZ · ${Qs.i+1} of ${QQ.length}</span><h2 style="margin-top:12px">${q.q}</h2>${q.sub?`<p style="margin-bottom:8px">${q.sub}</p>`:""}`;
+h+=q.o.map(x=>`<button class="op${sel(x)?" on":""}" onclick="qpick('${q.k}','${x}')">${x}</button>`).join("");
+if(q.k==="eq"){if(Qs.eq.includes("Dumbbells"))h+=`<div class="lb">Dumbbell weight</div>`+["Light (5–10 lb)","Medium (15–25 lb)","Heavy (30+ lb)"].map(x=>`<button class="op${Qs.dw===x?" on":""}" onclick="Qs.dw='${x}';R()">${x}</button>`).join("");
+h+=`<div class="lb">Anything else?</div><input type="text" placeholder="Other equipment (optional)" value="${esc(Qs.more)}" oninput="Qs.more=this.value">`}
+if(q.multi||q.max)h+=`<button class="btn" ${okq()?"":"disabled style=\"opacity:.4\""} onclick="if(okq())qgo(1)">Continue</button>`;
+if(Qs.i>0)h+=`<button class="btn g" onclick="qgo(-1)">← Back</button>`;return h}
+function planHtml(){const f=Qs.foc,m=f[0],s=f[1],short=Qs.time.startsWith("5")||Qs.time.startsWith("10")||Qs.goal.startsWith("Build a habit")||Qs.days==="It varies";
+return`<span class="tag">YOUR PLAN</span><h1>${esc(s?m+" + "+s:m)}</h1>
+<div class="card">${s?`A blend: 2 Full days of <b>${esc(m)}</b> and 1 of <b>${esc(s)}</b>, plus Express workouts from both.`:`3 Full days and 3 Express workouts, all focused on <b>${esc(m)}</b>.`}</div>
+<div class="lb">Your week</div><div class="card">${SCH[Qs.days]}<br><span class="mut">Program length: ${LEN[Qs.days]}.</span></div>
+<div class="lb">Why this plan</div><div class="card">${short?"You’ll start with <b>Express</b> workouts (two supersets, about 10 minutes) and do a Full day when you get extra time.":"With "+esc(Qs.time)+", you can do <b>Full days</b> and use Express on busy days."} You’re ${esc(Qs.exp.toLowerCase())}, so we’ll ${Qs.exp.startsWith("New")?"keep the volume gentle at first":Qs.exp.startsWith("Coming")?"ease back in for the first two weeks":"progress you faster"}.</div>
+<div class="lb">How your goal shapes it</div><div class="card"><b>${esc(Qs.goal)}</b><br>${(G[Qs.goal]||[]).map(x=>"• "+x).join("<br>")}</div>
+<div class="lb">Tailored to your equipment</div><div class="card">${f.map(sw).join("<br>")}${Qs.dw?"<br>"+(Qs.dw[0]==="L"?"Light weights: slower 4-second lowers and higher reps keep it challenging.":Qs.dw[0]==="M"?"Medium weights: most moves at 8–12 reps.":"Heavy weights: lower reps, 6–10."):""}${Qs.more?`<br>We’ll review your extra: “${esc(Qs.more)}”.`:""}</div>
+${fl()}<button class="btn" onclick="savePlan()">Save my plan</button><button class="btn g" onclick="V='quiz';Qs.i=QQ.length-1;R()">← Change my answers</button>`}
+async function savePlan(){const row={user_id:U.id,answers:Qs,track:Qs.foc[0],track2:Qs.foc[1]||null,days_per_week:({"2 days":2,"3 days":3,"4 days":4,"5 or more":5})[Qs.days]||null};
+const{error}=await SB.from("plans").upsert(row);if(error){msg="Couldn’t save your plan: "+error.message;return R()}PL=row;V="home";msg="";ok="Your plan is saved.";R();scrollTo(0,0)}
+function redo(){Qs=JSON.parse(JSON.stringify(Q0));V="quiz";msg="";ok="";R()}
+function planCard(){if(!PL)return`<div class="card"><b>Take the quick quiz</b><br>It builds your plan.<button class="btn" onclick="redo()">Start</button></div>`;const a=PL.answers||{};
+return`<div class="card"><b>Your plan: ${esc(ttl(PL))}</b><br>${esc(a.days||"")} · goal: ${esc((a.goal||"").toLowerCase())}<br><span class="mut">Your workouts open in the next update.</span><br><button class="btn s g" onclick="redo()">Retake quiz</button></div>`}
+function R(){let h="";if(V==="quiz"||V==="plan"){$("a").innerHTML=V==="quiz"?quizHtml():planHtml();return}
 if(V==="login")h=`<span class="tag">TRIAL</span><h1>Welcome back</h1><p>Sign in to your workout trial account. This is an invite-only trial.</p>${inp("em","em","Email","email")}<input id="pw" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')login()">${fl()}<button class="btn" onclick="login()">Sign in</button><button class="btn g" onclick="forgot()">Forgot password</button>`;
 else if(V==="onboard")h=`<span class="tag">TRIAL</span><h1>Welcome 👋</h1><p>Two quick things before you start.</p>${NEEDPW?`<label>Choose a password (8+ characters)</label>${inp("np","np","Password","password")}`:""}<label>Your name</label>${inp("fn","fn","Full name")}<label>Pick a username</label>${inp("un","un","letters, numbers, underscore")}
 <div class="card"><b>About this trial</b><br>This app is a trial run so Gina can gather feedback and interest. It may have bugs.<br><br>By continuing you agree that <b>Gina can see your name, username, and everything you log</b> in the app (workouts, reps, notes, and feedback). She uses it only to learn how to improve the app and won’t share it. This isn’t medical advice. Check with your doctor first if you’re pregnant, postpartum, injured, or have a health condition. You must be 18 or older. You can leave anytime and ask Gina to delete your data.</div>
@@ -64,9 +110,9 @@ else if(V==="onboard")h=`<span class="tag">TRIAL</span><h1>Welcome 👋</h1><p>T
 else if(V==="how")h=`<span class="tag">TRIAL</span><h1>How this works</h1><p style="margin-bottom:6px">Here’s a quick tour. You can come back to this anytime from Home.</p>${HOW}<button class="btn" onclick="${P?"seen()":"go('home')"}">Got it, let’s go</button>`;
 else if(V==="howre")h=`<h1>How this works</h1>${HOW}<button class="btn g" onclick="go('home')">← Back</button>`;
 else if(V==="fb")h=`<h1>Send feedback</h1><p>Bugs, wins, or things that aren’t working: all of it helps.</p>${Object.keys(K).map(k=>`<button class="op${F.fk===k?" on":""}" onclick="F.fk='${k}';R()">${K[k]}</button>`).join("")}<textarea id="fm" rows="5" placeholder="Tell me what happened…" oninput="F.fm=this.value">${esc(F.fm)}</textarea>${fl()}<button class="btn" onclick="sendFb()">Send</button><button class="btn g" onclick="go('home')">Cancel</button>`;
-else if(V==="admin")h=`<h1>Admin</h1><h2>Trial users (${AD.p.length})</h2>${AD.p.map(p=>`<div class="card"><b>${esc(p.full_name)}</b> · @${esc(p.username)}<br><span class="mut">Agreed ${new Date(p.consent_at).toLocaleDateString()} · joined ${new Date(p.created_at).toLocaleDateString()}</span></div>`).join("")}<h2 style="margin-top:20px">Feedback (${AD.f.length})</h2>${AD.f.map(f=>{const u=AD.p.find(p=>p.id===f.user_id);return`<div class="card"><div class="row"><b>${KE[f.kind]||""} ${esc(u?u.full_name+" (@"+u.username+")":"Unknown")}</b><span class="mut">${new Date(f.created_at).toLocaleDateString()}</span></div>${esc(f.message)}<br>${["new","seen","done"].map(s=>`<button class="btn s ${f.status===s?"":"g"}" onclick="st('${f.id}','${s}')">${s}</button>`).join("")}</div>`}).join("")||'<p>No feedback yet.</p>'}<button class="btn g" onclick="go('home')">← Back</button>`;
+else if(V==="admin")h=`<h1>Admin</h1><h2>Trial users (${AD.p.length})</h2>${AD.p.map(p=>`<div class="card"><b>${esc(p.full_name)}</b> · @${esc(p.username)}<br><span class="mut">Agreed ${new Date(p.consent_at).toLocaleDateString()} · joined ${new Date(p.created_at).toLocaleDateString()}</span>${(()=>{const q=(AD.pl||[]).find(x=>x.user_id===p.id),a=q&&q.answers;return a?"<br>"+esc(ttl(q)+" · "+a.days+" · "+a.goal+" · "+(a.eq||[]).join(", ")):""})()}</div>`).join("")}<h2 style="margin-top:20px">Feedback (${AD.f.length})</h2>${AD.f.map(f=>{const u=AD.p.find(p=>p.id===f.user_id);return`<div class="card"><div class="row"><b>${KE[f.kind]||""} ${esc(u?u.full_name+" (@"+u.username+")":"Unknown")}</b><span class="mut">${new Date(f.created_at).toLocaleDateString()}</span></div>${esc(f.message)}<br>${["new","seen","done"].map(s=>`<button class="btn s ${f.status===s?"":"g"}" onclick="st('${f.id}','${s}')">${s}</button>`).join("")}</div>`}).join("")||'<p>No feedback yet.</p>'}<button class="btn g" onclick="go('home')">← Back</button>`;
 else h=`<div class="row"><span class="tag">TRIAL</span><button class="btn s g" onclick="out()">Sign out</button></div><h1>Hi ${esc(P?P.full_name.split(" ")[0]:"")} 👋</h1>${fl()}<div class="card"><b>You’re part of a trial run.</b><br>This app is new, and your feedback helps shape it. Every workout you log, even a few minutes, counts as a win.</div>
-<div class="card"><b>Your plan is coming next.</b><br>The goal quiz and your personalized workouts arrive in the next update.</div>
+${planCard()}
 <button class="btn g" onclick="go('howre')">How this works</button><button class="btn" onclick="go('fb')">Send feedback</button>${P&&P.is_admin?`<button class="btn g" onclick="admin()">Admin: users and feedback</button>`:""}`;
 $("a").innerHTML=h}
 (async()=>{const{data}=await SB.auth.getSession();U=data.session?data.session.user:null;SB.auth.onAuthStateChange((e)=>{if(e==="SIGNED_OUT"){U=null;P=null;V="login";R()}});route()})();
