@@ -24,9 +24,9 @@ const fl=()=>(msg?`<div class="err">${esc(msg)}</div>`:"")+(ok?`<div class="ok">
 async function route(){msg="";ok="";if(!U){V="login";return R()}
 const r=await SB.from("profiles").select("*").eq("id",U.id).maybeSingle();P=r.data;
 if(!P||!P.consent_at)V="onboard";else if(!localStorage.getItem("how-"+U.id))V="how";else V="home";R()}
-async function login(){const{data,error}=await SB.auth.signInWithPassword({email:F.em.trim(),password:$("pw").value});
-if(error){msg="That email or password didn’t work. Try again, or use “Forgot password.”";return R()}U=data.user;route()}
-async function forgot(){if(!F.em.trim()){msg="Enter your email first.";return R()}
+async function login(){F.em=$("em").value;const{data,error}=await SB.auth.signInWithPassword({email:F.em.trim(),password:$("pw").value});
+if(error){msg=(error.message||"Sign-in failed")+". Check your email and password, or use “Forgot password.”";return R()}U=data.user;route()}
+async function forgot(){F.em=$("em").value;if(!F.em.trim()){msg="Enter your email first.";return R()}
 const{error}=await SB.auth.resetPasswordForEmail(F.em.trim(),{redirectTo:location.origin+location.pathname});
 msg=error?"Couldn’t send that email. Try again in a bit.":"";ok=error?"":"Check your email for a link to set a new password. It may be in spam.";R()}
 async function join(){const n=F.fn.trim(),u=F.un.trim().toLowerCase();msg="";
