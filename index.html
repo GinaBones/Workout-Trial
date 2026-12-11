@@ -1,27 +1,43 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Workout Trial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#0a0a0f;--tx:#f0e6c8;--gold:#c8a96e;--card:#13131e;--bd:#222230;--mut:#8a8a95;--grn:#6aaa6a;--red:#e07a7a}
-@media(prefers-color-scheme:light){:root{--bg:#f6f1e7;--tx:#2a2418;--card:#fff;--bd:#e3dac6;--mut:#7a705b}}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:Georgia,serif;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px));min-height:100vh}
-h1{font-size:26px;line-height:1.2;margin:14px 0 8px}h2{font-size:20px;margin:6px 0 8px}p,.mut{color:var(--mut);font-size:14px;line-height:1.6}
-.tag{display:inline-block;background:var(--gold);color:#0a0a0f;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 8px;border-radius:6px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:14px;line-height:1.6}
-.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--gold);color:#0a0a0f;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:12px}
-.btn.g{background:none;border:1px solid var(--bd);color:var(--tx);font-weight:400}.btn.s{padding:8px 12px;font-size:12px;width:auto;display:inline-block;margin:4px 4px 0 0}
-input,textarea{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:12px;font-family:inherit;font-size:15px;margin:6px 0}
-label{font-size:12px;color:var(--mut)}.err{color:var(--red);font-size:13px;margin-top:8px}.ok{color:var(--grn);font-size:13px;margin-top:8px}
-.op{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:13px 15px;margin:8px 0;font-family:inherit;font-size:15px;cursor:pointer}.op.on{border-color:var(--gold);color:var(--gold)}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.lb{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}.pb{height:4px;background:var(--bd);border-radius:4px;margin-bottom:16px}.pb div{height:4px;border-radius:4px;background:var(--gold)}
+:root{--bg:#1b1e23;--card:#2A2D34;--card2:#363a44;--tx:#f2f8f8;--mut:#a9babd;--cy:#30C5FF;--cyt:#30C5FF;--on-cy:#1b1e23;--gr:#5C946E;--lbc:#80C2AF;--hero:linear-gradient(135deg,#2c5a55,#1f4452);--htx:#fff;--bd:#3a3f49;--red:#ff8a8a;--sh:0 4px 0 rgba(0,0,0,.45),0 8px 14px rgba(0,0,0,.35);--sh2:0 1px 0 rgba(0,0,0,.45)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#d9e9e9;--card:#eef6f6;--card2:#e0eeee;--tx:#1f2a2d;--mut:#44565a;--cyt:#0a6f96;--lbc:#2f6f5e;--hero:linear-gradient(135deg,#A0DDE6,#80C2AF);--htx:#1f2a2d;--bd:#b4d0d0;--red:#b3261e;--sh:0 4px 0 rgba(31,42,45,.28),0 8px 14px rgba(31,42,45,.2);--sh2:0 1px 0 rgba(31,42,45,.28)}}
+:root[data-theme="light"]{--bg:#d9e9e9;--card:#eef6f6;--card2:#e0eeee;--tx:#1f2a2d;--mut:#44565a;--cyt:#0a6f96;--lbc:#2f6f5e;--hero:linear-gradient(135deg,#A0DDE6,#80C2AF);--htx:#1f2a2d;--bd:#b4d0d0;--red:#b3261e;--sh:0 4px 0 rgba(31,42,45,.28),0 8px 14px rgba(31,42,45,.2);--sh2:0 1px 0 rgba(31,42,45,.28)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif;max-width:520px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(36px + env(safe-area-inset-bottom,0px));min-height:100vh}
+h1{font-size:24px;line-height:1.25;margin:8px 0}h2{font-size:19px;line-height:1.3;margin:6px 0}p,.mut{color:var(--mut);font-size:13.5px;line-height:1.6}b{font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0;font-size:14px;line-height:1.6}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--gr);color:#fff;font:700 15px Poppins,sans-serif;margin-top:12px;cursor:pointer;box-shadow:var(--sh)}.btn.cy{background:var(--cy);color:var(--on-cy)}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd);font-weight:600}.btn.s{display:inline-flex;align-items:center;gap:8px;width:auto;padding:9px 16px;font-size:13px;margin-top:10px}.btn:disabled{opacity:.45}
+button:active{transform:translateY(3px);box-shadow:var(--sh2)!important}
+.in{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:0 12px;margin:6px 0 12px;color:var(--mut)}.in input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:400 15px Poppins,sans-serif;padding:13px 0;outline:0}
+.eye{background:none;border:0;color:var(--mut);cursor:pointer;display:flex;box-shadow:none!important}
+textarea{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;font:400 15px Poppins,sans-serif;margin:8px 0}
+.err{color:var(--red);font-size:13px;margin-top:8px}.ok{color:var(--lbc);font-size:13px;margin-top:8px;font-weight:600}
+.tag{display:inline-block;background:var(--cy);color:var(--on-cy);font:700 10px Poppins;padding:3px 10px;border-radius:20px;letter-spacing:.06em}
+.lb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lbc);margin:16px 0 4px;font-weight:700}
+.op{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:13px;margin:10px 0;font:400 14px Poppins,sans-serif;cursor:pointer;box-shadow:var(--sh)}.op.on{border-color:var(--cy);color:var(--cyt);font-weight:600}
+.pb{height:6px;background:var(--bd);border-radius:6px;margin:6px 0 14px}.pb div{height:6px;border-radius:6px;background:var(--cy)}
+.hero{background:var(--hero);border-radius:20px;padding:18px;margin:12px 0}.hero h1,.hero p{color:var(--htx)}.hero p{margin:4px 0 0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.ic{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:9px;display:flex;cursor:pointer;box-shadow:var(--sh)}
+.fact b{display:block;font-size:14px;margin-bottom:2px}.fact p{font-size:13px}.lk{color:var(--cyt);font-weight:600;cursor:pointer;font-size:13.5px}
+.ln{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:6px;line-height:1.55}.ln svg{flex:none;margin-top:3px;color:var(--lbc)}
 </style></head><body><div id="a"><p style="margin-top:40vh;text-align:center">Loading…</p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0"></script>
 <script>
 const SB=supabase.createClient("https://mwkralzmajmwglrgewmj.supabase.co","sb_publishable_KW05V_j4nAYbLjcCJE1FrQ_ztXQa7Ac");
-let NEEDPW=/type=(invite|recovery)/.test(location.hash),U=null,P=null,V="login",msg="",ok="",agree=0,F={em:"",fn:"",un:"",np:"",fk:"love",fm:""},AD={p:[],f:[]},prev="home",PL=null,Q0={i:0,goal:"",foc:[],days:"",time:"",eq:[],dw:"",exp:"",more:""},Qs=JSON.parse(JSON.stringify(Q0));
+let NEEDPW=/type=(invite|recovery)/.test(location.hash),U=null,P=null,PL=null,V="login",msg="",ok="",agree=0,F={em:"",fn:"",un:"",np:"",fk:"love",fm:""},AD={p:[],f:[],pl:[]},prev="home";
+const Q0={i:0,goal:"",foc:[],days:"",time:"",eq:[],dw:"",exp:"",more:""};let Qs=JSON.parse(JSON.stringify(Q0));
+try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
 const $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const inp=(id,k,ph,t)=>`<input id="${id}" type="${t||"text"}" placeholder="${ph}" value="${esc(F[k])}" oninput="F.${k}=this.value" autocomplete="off">`;
+const IP={mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',trend:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/>',out:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]}</svg>`;
+const logo=(w=64)=>`<svg width="${w}" height="${w*34/64}" viewBox="0 0 64 34" aria-hidden="true"><rect x="18" y="15" width="28" height="4" rx="2" fill="var(--cy)"/><rect x="9" y="5" width="9" height="24" rx="3" fill="var(--cy)"/><rect x="46" y="5" width="9" height="24" rx="3" fill="var(--cy)"/><rect x="3" y="10" width="6" height="14" rx="2" fill="var(--lbc)"/><rect x="55" y="10" width="6" height="14" rx="2" fill="var(--lbc)"/></svg>`;
+const inp=(id,k,ph,t)=>`<div class="in"><input id="${id}" type="${t||"text"}" placeholder="${ph}" value="${esc(F[k])}" oninput="F.${k}=this.value" autocomplete="off"></div>`;
 const fl=()=>(msg?`<div class="err">${esc(msg)}</div>`:"")+(ok?`<div class="ok">${esc(ok)}</div>`:"");
+function tg(){const r=document.documentElement,L=r.dataset.theme?r.dataset.theme==="light":matchMedia("(prefers-color-scheme:light)").matches;r.dataset.theme=L?"dark":"light";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}}
+function sp(){const i=$("pw");i.type=i.type==="password"?"text":"password"}
 async function route(){msg="";ok="";if(!U){V="login";return R()}
 const r=await SB.from("profiles").select("*").eq("id",U.id).maybeSingle();P=r.data;
 if(P&&P.consent_at){const q=await SB.from("plans").select("*").eq("user_id",U.id).maybeSingle();PL=q.data}
@@ -39,25 +55,22 @@ if(NEEDPW){const{error}=await SB.auth.updateUser({password:F.np});if(error){msg=
 const{error}=await SB.from("profiles").insert({id:U.id,username:u,full_name:n,consent_at:new Date().toISOString(),consent_version:"trial-1"});
 if(error){msg=error.code==="23505"?"That username is taken. Try another.":"Something went wrong: "+error.message;return R()}
 history.replaceState(null,"",location.pathname);route()}
-async function out(){await SB.auth.signOut();U=null;P=null;V="login";R()}
+async function out(){await SB.auth.signOut();U=null;P=null;PL=null;V="login";R()}
 function go(v){prev=V;V=v;msg="";ok="";R();scrollTo(0,0)}
 function seen(){localStorage.setItem("how-"+U.id,"1");go(PL?"home":"quiz")}
 async function sendFb(){if(!F.fm.trim()){msg="Write a quick note first.";return R()}
 const{error}=await SB.from("feedback").insert({user_id:U.id,kind:F.fk,message:F.fm.trim(),context:{from:prev,ua:navigator.userAgent.slice(0,120)}});
 if(error){msg="Couldn’t send that: "+error.message;return R()}F.fm="";V="home";ok="Thank you. Your note reached Gina.";R()}
-async function admin(){const a=await SB.from("profiles").select("*").order("created_at"),f=await SB.from("feedback").select("*").order("created_at",{ascending:false});
-const pl=await SB.from("plans").select("*");AD={p:a.data||[],f:f.data||[],pl:pl.data||[]};go("admin")}
+async function admin(){const a=await SB.from("profiles").select("*").order("created_at"),f=await SB.from("feedback").select("*").order("created_at",{ascending:false}),pl=await SB.from("plans").select("*");
+AD={p:a.data||[],f:f.data||[],pl:pl.data||[]};go("admin")}
 async function st(id,s){await SB.from("feedback").update({status:s}).eq("id",id);admin()}
-const K={bug:"🐞 Something’s broken",love:"👍 This really works for me",problem:"👎 This isn’t working for me"},KE={bug:"🐞",love:"👍",problem:"👎"};
-const HOW=`<div class="card"><b>Two things that help most, outside this app</b><br>👟 <b>Steps:</b> aim for 7,500–10,000 a day. It supports fat loss and building muscle.<br>🥩 <b>Protein:</b> many people building muscle land around 100 g or more a day. Your ideal depends on your body size.<br><span class="mut">Track these in your phone’s health app or a food app, which works better than logging them here. This is general information, not medical advice.</span></div>
-<div class="card"><b>1 · Any amount counts.</b> A 90-second plank is a workout. Log it and take the win.</div>
-<div class="card"><b>2 · Full days and Express.</b> Full days take about 20 minutes. Express is two supersets in about 10. Express counts as half a program session and a full win in your week.</div>
-<div class="card"><b>3 · Automatic progression.</b> The app remembers your reps and suggests a little more when you’re ready: more reps first, then slower tempo, pauses, harder versions, and weight. Your program counts sessions, not calendar weeks, so you never fall behind.</div>
-<div class="card"><b>4 · Benchmarks.</b> Quick tests every month or so, like max pushups or a plank hold, so you can see your strength grow.</div>
-<div class="card"><b>5 · Daily challenges.</b> Add rounds through the day, like several short planks, and watch your total build.</div>
-<div class="card"><b>6 · Streaks and rest weeks.</b> A week counts when you log anything. Mark a rest week anytime and your streak is safe.</div>
-<div class="card"><b>7 · Stop anytime.</b> Finish whenever you need to, and come back within 24 hours to finish a workout.</div>
-<div class="card"><b>8 · This is a trial.</b> The app is new and may have bugs. Your feedback helps shape it. Use the feedback button anytime.</div>`;
+const K={bug:"Something’s broken",love:"This really works for me",problem:"This isn’t working for me"};
+const HOW=`<div class="card fact"><b>Your workouts</b><p>Full days take about 20 minutes. Express workouts are two supersets in about 10. Stop whenever you need to, and finish within 24 hours.</p></div>
+<div class="card fact"><b>Your progress</b><p>The app remembers your reps and nudges you up when you’re ready. Your program counts sessions, not calendar weeks, so you never fall behind. A Full day is one session and an Express is half.</p></div>
+<div class="card fact"><b>Your extras</b><p>Benchmarks are quick strength tests every month or so. Daily challenges let you stack short rounds through the day.</p></div>
+<div class="card fact"><b>Streaks and rest</b><p>A week counts when you log anything. Mark a rest week anytime and your streak stays safe.</p></div>
+<div class="card fact"><b>This is a trial</b><p>The app is new and may have bugs. Use the feedback button anytime.</p></div>
+<div class="lb">Two things that help most, outside this app</div><div class="card"><div class="ln">${ic("trend",16)}<span><b style="color:var(--tx)">Steps:</b> aim for 7,500 to 10,000 a day. It supports fat loss and building muscle.</span></div><div class="ln">${ic("target",16)}<span><b style="color:var(--tx)">Protein:</b> many people building muscle land around 100 g or more a day. Your ideal depends on your body size.</span></div><p style="margin-top:8px;font-size:12px">Track these in your phone’s health app or a food app. This is general information, not medical advice.</p></div>`;
 const QQ=[{k:"goal",q:"What’s your main goal right now?",o:["Build muscle and strength","Lose fat and tone up","Get stronger and feel good","Build a habit I can stick with"]},
 {k:"foc",q:"Where do you want to focus?",sub:"Pick up to 2.",max:2,o:["Arms + shoulders","Back + posture","Core + waist","Lower body + glutes"]},
 {k:"days",q:"How many days a week can you work out?",sub:"Be honest. Any number is a good number.",o:["2 days","3 days","4 days","5 or more","It varies"]},
@@ -65,55 +78,60 @@ const QQ=[{k:"goal",q:"What’s your main goal right now?",o:["Build muscle and 
 {k:"eq",q:"What equipment do you have?",sub:"Tap everything that applies.",multi:1,o:["Nothing","Dumbbells","Resistance bands","Sturdy table","Chair or couch","Pull-up bar","Kettlebell"]},
 {k:"exp",q:"Where are you starting from?",o:["New to working out","Coming back after a break","Training regularly"]}];
 const G={"Build muscle and strength":["Moderate reps (8–12) with slow 3–4 second lowers","Progress tempo or weight every 1–2 weeks","Benchmark tests every 4 weeks"],
-"Lose fat and tone up":["Shorter rests (30–45 sec) and a 3–4 day schedule","Daily challenges for extra movement","Benchmarks every 4 weeks to show strength, not just the scale"],
+"Lose fat and tone up":["Shorter rests (30–45 sec) and a busier weekly schedule","Daily challenges for extra movement","Benchmarks every 4 weeks to show strength, not just the scale"],
 "Get stronger and feel good":["Balanced plan with stretch and mobility finishers","Gentle progression: add reps before weight","Benchmarks optional"],
 "Build a habit I can stick with":["Express-first, about 10 minutes","Any amount counts, with a 24-hour finish window","Rest weeks that never break your streak"]};
-const SCH={"2 days":"Day 1 and Day 3 each week, alternating which Full day you start with.","3 days":"One of each Full day: Day 1, Day 2, Day 3.","4 days":"Day 1, Day 2, Day 3, plus one Express.","5 or more":"Day 1, Day 2, Day 3, plus two Express days and a rest day.","It varies":"Express whenever you have 10 minutes, and a Full day when you get more time."};
+const SCH={"2 days":["Two full days","Add an express on any busy day."],"3 days":["Three full days","Add an express on any busy day."],"4 days":["Four full days","Swap in an express on any busy day."],"5 or more":["Four full days and one express","Add a rest day. Rest is part of the plan."],"It varies":["Express workouts whenever you have ten minutes","Do a full day when you get extra time."]};
 const LEN={"2 days":"about 18 weeks","3 days":"about 12 weeks","4 days":"about 12 weeks","5 or more":"about 12 weeks","It varies":"self-paced, counted by sessions"};
+const EXN={"Arms + shoulders":[["Arms","Narrow, wide and hammer curls, plus triceps"],["Shoulders","All three delt heads"]],"Back + posture":[["Posture reset","Wall slides, Y-T-W raises, and rows"],["Lat builder","Pullovers and inverted rows"]],"Core + waist":[["Core starter","Dead bugs, bird dogs, and side planks"],["Waist definition","Obliques and carries"]],"Lower body + glutes":[["Glute pump","Bridges, kicks, and thrusts"],["Squat burner","Squats, wall sits, and lunges"]]};
+function bal(f){const c=x=>f.includes(x),low=c("Lower body + glutes"),core=c("Core + waist");return low?(core?"Upper body":"Upper body + core"):(core?"Legs + upper body":"Core + legs")}
 const ttl=p=>p.track2?p.track+" + "+p.track2:p.track;
 function qpick(k,v){const q=QQ.find(x=>x.k===k);
 if(q.multi){const a=Qs.eq;if(v==="Nothing")Qs.eq=["Nothing"];else{Qs.eq=a.filter(x=>x!=="Nothing");const j=Qs.eq.indexOf(v);j<0?Qs.eq.push(v):Qs.eq.splice(j,1)}if(!Qs.eq.includes("Dumbbells"))Qs.dw="";R();return}
 if(q.max){const j=Qs.foc.indexOf(v);if(j<0){if(Qs.foc.length<q.max)Qs.foc.push(v)}else Qs.foc.splice(j,1);R();return}
 Qs[k]=v;R();setTimeout(()=>qgo(1),220)}
-function qgo(d){Qs.i=Math.max(0,Qs.i+d);if(Qs.i>=QQ.length){V="plan"}R();scrollTo(0,0)}
+function qgo(d){Qs.i=Math.max(0,Qs.i+d);if(Qs.i>=QQ.length)V="plan";R();scrollTo(0,0)}
 function okq(){const q=QQ[Qs.i];if(q.k==="foc")return Qs.foc.length>0;if(q.k==="eq")return Qs.eq.length>0&&(!Qs.eq.includes("Dumbbells")||!!Qs.dw);return !!Qs[q.k]}
-function sw(t){const e=Qs.eq,h=x=>e.includes(x);
-if(t==="Back + posture")return h("Pull-up bar")?"Rows → pull-ups and rows":h("Sturdy table")?"Rows → inverted rows under the table":h("Dumbbells")?"Rows → dumbbell rows":h("Resistance bands")?"Rows → band rows":"Rows → towel rows on a door, plus Supermans";
-if(t==="Arms + shoulders")return h("Dumbbells")?"Curls and raises → dumbbell versions":h("Resistance bands")?"Curls and raises → band versions":"Curls and raises → backpack or water jug, plus pushup variations";
-if(t==="Core + waist")return h("Dumbbells")||h("Kettlebell")?"Carries → suitcase carries with a weight":"Carries → backpack carries, hands-only twists";
-return h("Dumbbells")||h("Kettlebell")?"Squats and hinges → goblet squats and Romanian deadlifts":h("Chair or couch")?"Squats → step-ups and split squats on a chair":"Squats → bodyweight squats with pauses"}
+function sw(t,e){const h=x=>e.includes(x);
+if(t==="Back + posture")return h("Pull-up bar")?"Rows: pull-ups and rows":h("Sturdy table")?"Rows: inverted rows under the table":h("Dumbbells")?"Rows: dumbbell rows":h("Resistance bands")?"Rows: band rows":"Rows: towel rows on a door, plus Supermans";
+if(t==="Arms + shoulders")return h("Dumbbells")?"Curls and raises: dumbbell versions":h("Resistance bands")?"Curls and raises: band versions":"Curls and raises: backpack or water jug, plus pushup variations";
+if(t==="Core + waist")return h("Dumbbells")||h("Kettlebell")?"Carries: suitcase carries with a weight":"Carries: backpack carries, hands-only twists";
+return h("Dumbbells")||h("Kettlebell")?"Squats and hinges: goblet squats and Romanian deadlifts":h("Chair or couch")?"Squats: step-ups and split squats on a chair":"Squats: bodyweight squats with pauses"}
 function quizHtml(){const q=QQ[Qs.i],sel=x=>q.multi?Qs.eq.includes(x):q.max?Qs.foc.includes(x):Qs[q.k]===x;
-let h=`<div class="pb"><div style="width:${(Qs.i+1)/QQ.length*100}%"></div></div><span class="tag">QUICK QUIZ · ${Qs.i+1} of ${QQ.length}</span><h2 style="margin-top:12px">${q.q}</h2>${q.sub?`<p style="margin-bottom:8px">${q.sub}</p>`:""}`;
+let h=`<div style="text-align:center;margin:6px 0 10px">${logo(44)}</div><div class="pb"><div style="width:${(Qs.i+1)/QQ.length*100}%"></div></div><span class="tag">QUICK QUIZ · ${Qs.i+1} OF ${QQ.length}</span><h2 style="margin-top:12px">${q.q}</h2>${q.sub?`<p>${q.sub}</p>`:""}`;
 h+=q.o.map(x=>`<button class="op${sel(x)?" on":""}" onclick="qpick('${q.k}','${x}')">${x}</button>`).join("");
 if(q.k==="eq"){if(Qs.eq.includes("Dumbbells"))h+=`<div class="lb">Dumbbell weight</div>`+["Light (5–10 lb)","Medium (15–25 lb)","Heavy (30+ lb)"].map(x=>`<button class="op${Qs.dw===x?" on":""}" onclick="Qs.dw='${x}';R()">${x}</button>`).join("");
-h+=`<div class="lb">Anything else?</div><input type="text" placeholder="Other equipment (optional)" value="${esc(Qs.more)}" oninput="Qs.more=this.value">`}
-if(q.multi||q.max)h+=`<button class="btn" ${okq()?"":"disabled style=\"opacity:.4\""} onclick="if(okq())qgo(1)">Continue</button>`;
-if(Qs.i>0)h+=`<button class="btn g" onclick="qgo(-1)">← Back</button>`;return h}
-function planHtml(){const f=Qs.foc,m=f[0],s=f[1],short=Qs.time.startsWith("5")||Qs.time.startsWith("10")||Qs.goal.startsWith("Build a habit")||Qs.days==="It varies";
+h+=`<div class="lb">Anything else?</div><div class="in"><input type="text" placeholder="Other equipment (optional)" value="${esc(Qs.more)}" oninput="Qs.more=this.value"></div>`}
+if(q.multi||q.max)h+=`<button class="btn" ${okq()?"":"disabled"} onclick="if(okq())qgo(1)">Continue</button>`;
+if(Qs.i>0)h+=`<button class="btn g" onclick="qgo(-1)">Back</button>`;return h}
+function planHtml(a,saved){const f=a.foc,m=f[0],s=f[1],short=a.time.startsWith("5")||a.time.startsWith("10")||a.goal.startsWith("Build a habit")||a.days==="It varies",b=bal(f),sc=SCH[a.days]||SCH["3 days"],four=a.days==="4 days"||a.days==="5 or more";
+const ex=[EXN[m][0],...(s?[EXN[s][0]]:[EXN[m][1]]),[b.charAt(0).toUpperCase()+b.slice(1),"Your balance workout"]];
 return`<span class="tag">YOUR PLAN</span><h1>${esc(s?m+" + "+s:m)}</h1>
-<div class="card">${s?`A blend: 2 Full days of <b>${esc(m)}</b> and 1 of <b>${esc(s)}</b>, plus Express workouts from both.`:`3 Full days and 3 Express workouts, all focused on <b>${esc(m)}</b>.`}</div>
-<div class="lb">Your week</div><div class="card">${SCH[Qs.days]}<br><span class="mut">Program length: ${LEN[Qs.days]}.</span></div>
-<div class="lb">Why this plan</div><div class="card">${short?"You’ll start with <b>Express</b> workouts (two supersets, about 10 minutes) and do a Full day when you get extra time.":"With "+esc(Qs.time)+", you can do <b>Full days</b> and use Express on busy days."} You’re ${esc(Qs.exp.toLowerCase())}, so we’ll ${Qs.exp.startsWith("New")?"keep the volume gentle at first":Qs.exp.startsWith("Coming")?"ease back in for the first two weeks":"progress you faster"}.</div>
-<div class="lb">How your goal shapes it</div><div class="card"><b>${esc(Qs.goal)}</b><br>${(G[Qs.goal]||[]).map(x=>"• "+x).join("<br>")}</div>
-<div class="lb">Tailored to your equipment</div><div class="card">${f.map(sw).join("<br>")}${Qs.dw?"<br>"+(Qs.dw[0]==="L"?"Light weights: slower 4-second lowers and higher reps keep it challenging.":Qs.dw[0]==="M"?"Medium weights: most moves at 8–12 reps.":"Heavy weights: lower reps, 6–10."):""}${Qs.more?`<br>We’ll review your extra: “${esc(Qs.more)}”.`:""}</div>
-${fl()}<button class="btn" onclick="savePlan()">Save my plan</button><button class="btn g" onclick="V='quiz';Qs.i=QQ.length-1;R()">← Change my answers</button>`}
+<p>${s?`A blend of <b>${esc(m)}</b> and <b>${esc(s)}</b>`:`Built around <b>${esc(m)}</b>`}, with ${esc(b.toLowerCase())} mixed in so you stay balanced.</p>
+<div class="lb">Your week</div><div class="card"><b>${sc[0]}</b><p>${sc[1]}</p><p style="margin-top:4px">Full days take about 20 minutes. Express workouts take about 10. Program length: ${LEN[a.days]}.</p></div>
+<div class="lb">How workouts are built</div><div class="card"><p>Every workout uses supersets: two exercises done back to back, then a short rest. It’s how you fit more into less time. Full days have four or five supersets, and Express workouts have two.</p></div>
+<div class="lb">Your express workouts</div><div class="card fact">${ex.map((e,i)=>`<b style="${i?"margin-top:8px":""}">${esc(e[0])}</b><p>${esc(e[1])}</p>`).join("")}</div>
+<div class="lb">Staying balanced</div><div class="card"><p>${four?`Your fourth full day is a balance day covering ${esc(b.toLowerCase())}, and`:`One full day includes some ${esc(b.toLowerCase())} work, and`} one express workout is all ${esc(b.toLowerCase())}, so nothing gets left behind.</p></div>
+<div class="lb">How your goal shapes it</div><div class="card"><b>${esc(a.goal)}</b><p>${(G[a.goal]||[]).map(esc).join("<br>")}</p>${short?`<p style="margin-top:6px">You’ll start with Express and add a full day when you get extra time.</p>`:""}</div>
+<div class="lb">Tailored to your equipment</div><div class="card"><p>${f.map(t=>esc(sw(t,a.eq))).join("<br>")}${a.dw?"<br>"+(a.dw[0]==="L"?"Light weights: slower 4-second lowers and higher reps keep it challenging.":a.dw[0]==="M"?"Medium weights: most moves at 8–12 reps.":"Heavy weights: lower reps, 6–10."):""}${a.more?`<br>We’ll review your extra: “${esc(a.more)}”.`:""}</p></div>${fl()}
+${saved?`<button class="btn g" onclick="go('home')">Back</button>`:`<button class="btn" onclick="savePlan()">Save my plan</button><button class="btn g" onclick="V='quiz';Qs.i=QQ.length-1;R()">Change my answers</button>`}`}
 async function savePlan(){const row={user_id:U.id,answers:Qs,track:Qs.foc[0],track2:Qs.foc[1]||null,days_per_week:({"2 days":2,"3 days":3,"4 days":4,"5 or more":5})[Qs.days]||null};
 const{error}=await SB.from("plans").upsert(row);if(error){msg="Couldn’t save your plan: "+error.message;return R()}PL=row;V="home";msg="";ok="Your plan is saved.";R();scrollTo(0,0)}
 function redo(){Qs=JSON.parse(JSON.stringify(Q0));V="quiz";msg="";ok="";R()}
-function planCard(){if(!PL)return`<div class="card"><b>Take the quick quiz</b><br>It builds your plan.<button class="btn" onclick="redo()">Start</button></div>`;const a=PL.answers||{};
-return`<div class="card"><b>Your plan: ${esc(ttl(PL))}</b><br>${esc(a.days||"")} · goal: ${esc((a.goal||"").toLowerCase())}<br><span class="mut">Your workouts open in the next update.</span><br><button class="btn s g" onclick="redo()">Retake quiz</button></div>`}
-function R(){let h="";if(V==="quiz"||V==="plan"){$("a").innerHTML=V==="quiz"?quizHtml():planHtml();return}
-if(V==="login")h=`<span class="tag">TRIAL</span><h1>Welcome back</h1><p>Sign in to your workout trial account. This is an invite-only trial.</p>${inp("em","em","Email","email")}<input id="pw" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')login()">${fl()}<button class="btn" onclick="login()">Sign in</button><button class="btn g" onclick="forgot()">Forgot password</button>`;
-else if(V==="onboard")h=`<span class="tag">TRIAL</span><h1>Welcome 👋</h1><p>Two quick things before you start.</p>${NEEDPW?`<label>Choose a password (8+ characters)</label>${inp("np","np","Password","password")}`:""}<label>Your name</label>${inp("fn","fn","Full name")}<label>Pick a username</label>${inp("un","un","letters, numbers, underscore")}
-<div class="card"><b>About this trial</b><br>This app is a trial run so Gina can gather feedback and interest. It may have bugs.<br><br>By continuing you agree that <b>Gina can see your name, username, and everything you log</b> in the app (workouts, reps, notes, and feedback). She uses it only to learn how to improve the app and won’t share it. This isn’t medical advice. Check with your doctor first if you’re pregnant, postpartum, injured, or have a health condition. You must be 18 or older. You can leave anytime and ask Gina to delete your data.</div>
-<button class="op${agree?" on":""}" onclick="agree=agree?0:1;R()">${agree?"✓ ":""}I’m 18+ and I agree</button>${fl()}<button class="btn" onclick="join()">Continue</button>`;
-else if(V==="how")h=`<span class="tag">TRIAL</span><h1>How this works</h1><p style="margin-bottom:6px">Here’s a quick tour. You can come back to this anytime from Home.</p>${HOW}<button class="btn" onclick="${P?"seen()":"go('home')"}">Got it, let’s go</button>`;
-else if(V==="howre")h=`<h1>How this works</h1>${HOW}<button class="btn g" onclick="go('home')">← Back</button>`;
+function R(){let h="";
+if(V==="quiz")h=quizHtml();else if(V==="plan")h=planHtml(Qs,false);else if(V==="myplan")h=planHtml(PL.answers,true);
+else if(V==="login")h=`<div style="text-align:center;padding-top:28px">${logo()}<h1 style="margin-top:12px">Welcome back</h1><p style="color:var(--cyt);margin:2px 0 24px">Sign in to continue</p></div><p>Email address</p><div class="in">${ic("mail")}<input id="em" type="email" placeholder="you@example.com" value="${esc(F.em)}" oninput="F.em=this.value" autocomplete="email"></div><p>Password</p><div class="in">${ic("lock")}<input id="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="eye" onclick="sp()" aria-label="Show password">${ic("eye")}</button></div>${fl()}<button class="btn" onclick="login()">Sign in</button><p style="text-align:right;margin-top:14px"><a class="lk" onclick="forgot()">Forgot password?</a></p><p style="text-align:center;margin-top:22px">Invited to the trial? Use the link in your email.</p><p style="text-align:center;margin-top:30px"><span class="tag">TRIAL</span></p>`;
+else if(V==="onboard")h=`<div style="text-align:center;padding-top:10px">${logo(52)}</div><h1>Welcome</h1><p>Two quick things before you start.</p>${NEEDPW?`<p style="margin-top:12px">Choose a password (8+ characters)</p>${inp("np","np","Password","password")}`:""}<p style="margin-top:12px">Your name</p>${inp("fn","fn","Full name")}<p>Pick a username</p>${inp("un","un","letters, numbers, underscore")}
+<div class="card"><b>About this trial</b><p style="margin-top:6px">This app is a trial run so Gina can gather feedback and interest. It may have bugs.</p><p style="margin-top:8px">By continuing you agree that <b style="color:var(--tx)">Gina can see your name, username, and everything you log</b> in the app (workouts, reps, notes, and feedback). She uses it only to learn how to improve the app and won’t share it. This isn’t medical advice. Check with your doctor first if you’re pregnant, postpartum, injured, or have a health condition. You must be 18 or older. You can leave anytime and ask Gina to delete your data.</p></div>
+<button class="op${agree?" on":""}" onclick="agree=agree?0:1;R()">${agree?"Checked: ":""}I’m 18+ and I agree</button>${fl()}<button class="btn" onclick="join()">Continue</button>`;
+else if(V==="how")h=`<span class="tag">TRIAL</span><h1>How this works</h1><p>Short on time? You’re in the right place. Here’s the quick version.</p>${HOW}<button class="btn" onclick="seen()">Got it, let’s go</button>`;
+else if(V==="howre")h=`<h1>How this works</h1>${HOW}<button class="btn g" onclick="go('home')">Back</button>`;
 else if(V==="fb")h=`<h1>Send feedback</h1><p>Bugs, wins, or things that aren’t working: all of it helps.</p>${Object.keys(K).map(k=>`<button class="op${F.fk===k?" on":""}" onclick="F.fk='${k}';R()">${K[k]}</button>`).join("")}<textarea id="fm" rows="5" placeholder="Tell me what happened…" oninput="F.fm=this.value">${esc(F.fm)}</textarea>${fl()}<button class="btn" onclick="sendFb()">Send</button><button class="btn g" onclick="go('home')">Cancel</button>`;
-else if(V==="admin")h=`<h1>Admin</h1><h2>Trial users (${AD.p.length})</h2>${AD.p.map(p=>`<div class="card"><b>${esc(p.full_name)}</b> · @${esc(p.username)}<br><span class="mut">Agreed ${new Date(p.consent_at).toLocaleDateString()} · joined ${new Date(p.created_at).toLocaleDateString()}</span>${(()=>{const q=(AD.pl||[]).find(x=>x.user_id===p.id),a=q&&q.answers;return a?"<br>"+esc(ttl(q)+" · "+a.days+" · "+a.goal+" · "+(a.eq||[]).join(", ")):""})()}</div>`).join("")}<h2 style="margin-top:20px">Feedback (${AD.f.length})</h2>${AD.f.map(f=>{const u=AD.p.find(p=>p.id===f.user_id);return`<div class="card"><div class="row"><b>${KE[f.kind]||""} ${esc(u?u.full_name+" (@"+u.username+")":"Unknown")}</b><span class="mut">${new Date(f.created_at).toLocaleDateString()}</span></div>${esc(f.message)}<br>${["new","seen","done"].map(s=>`<button class="btn s ${f.status===s?"":"g"}" onclick="st('${f.id}','${s}')">${s}</button>`).join("")}</div>`}).join("")||'<p>No feedback yet.</p>'}<button class="btn g" onclick="go('home')">← Back</button>`;
-else h=`<div class="row"><span class="tag">TRIAL</span><button class="btn s g" onclick="out()">Sign out</button></div><h1>Hi ${esc(P?P.full_name.split(" ")[0]:"")} 👋</h1>${fl()}<div class="card"><b>You’re part of a trial run.</b><br>This app is new, and your feedback helps shape it. Every workout you log, even a few minutes, counts as a win.</div>
-${planCard()}
-<button class="btn g" onclick="go('howre')">How this works</button><button class="btn" onclick="go('fb')">Send feedback</button>${P&&P.is_admin?`<button class="btn g" onclick="admin()">Admin: users and feedback</button>`:""}`;
+else if(V==="admin")h=`<h1>Admin</h1><div class="lb">Trial users (${AD.p.length})</div>${AD.p.map(p=>{const q=AD.pl.find(x=>x.user_id===p.id),a=q&&q.answers;return`<div class="card"><b>${esc(p.full_name)}</b> · @${esc(p.username)}<br><span class="mut">Agreed ${new Date(p.consent_at).toLocaleDateString()} · joined ${new Date(p.created_at).toLocaleDateString()}</span>${a?`<br><span class="mut">${esc(ttl(q)+" · "+a.days+" · "+a.goal+" · "+(a.eq||[]).join(", "))}</span>`:""}</div>`}).join("")}<div class="lb">Feedback (${AD.f.length})</div>${AD.f.map(f=>{const u=AD.p.find(p=>p.id===f.user_id);return`<div class="card"><div class="row"><b>${esc(K[f.kind]||f.kind)}</b><span class="mut">${new Date(f.created_at).toLocaleDateString()}</span></div><p style="margin:4px 0 6px">${esc(u?u.full_name+" (@"+u.username+")":"Unknown")}</p>${esc(f.message)}<br>${["new","seen","done"].map(s=>`<button class="btn s ${f.status===s?"":"g"}" onclick="st('${f.id}','${s}')">${s}</button>`).join(" ")}</div>`}).join("")||'<p>No feedback yet.</p>'}<button class="btn g" onclick="go('home')">Back</button>`;
+else{const a=PL&&PL.answers;h=`<div class="row"><span style="display:flex;align-items:center;gap:10px">${logo(40)}<span class="tag">TRIAL</span></span><span style="display:flex;gap:8px"><button class="ic" onclick="tg()" aria-label="Switch light or dark">${ic("theme")}</button><button class="ic" onclick="out()" aria-label="Sign out">${ic("out")}</button></span></div>
+<div class="hero"><h1>Keep going!</h1><p>Small steps. Big changes.</p>${PL?`<button class="btn cy s" onclick="go('myplan')">View your plan ${ic("arrow",16)}</button>`:`<button class="btn cy s" onclick="redo()">Take the quiz ${ic("arrow",16)}</button>`}</div>${fl()}
+${PL?`<div class="card"><div class="lb" style="margin-top:0">Your plan</div><h2>${esc(ttl(PL))}</h2><p>${esc((SCH[a.days]||SCH["3 days"])[0])} · goal: ${esc(a.goal.toLowerCase())}</p><p style="margin-top:6px">Your workouts open in the next update.</p><button class="btn g s" onclick="redo()">Retake quiz</button></div>`:""}
+<button class="btn g" onclick="go('howre')">How this works</button><button class="btn" onclick="go('fb')">Send feedback</button>${P&&P.is_admin?`<button class="btn g" onclick="admin()">Admin: users and feedback</button>`:""}`}
 $("a").innerHTML=h}
-(async()=>{const{data}=await SB.auth.getSession();U=data.session?data.session.user:null;SB.auth.onAuthStateChange((e)=>{if(e==="SIGNED_OUT"){U=null;P=null;V="login";R()}});route()})();
+(async()=>{const{data}=await SB.auth.getSession();U=data.session?data.session.user:null;SB.auth.onAuthStateChange((e)=>{if(e==="SIGNED_OUT"){U=null;P=null;PL=null;V="login";R()}});route()})();
 </script></body></html>
