@@ -184,11 +184,57 @@ ep:{id:"ep",nm:"Express: posture reset",k:"express",mins:10,ss:[[S("ws",3,10,"10
 el:{id:"el",nm:"Express: lat builder",k:"express",mins:10,ss:[[S("pl",3,12,"12"),S("ir",3,8,"8–12")],[S("spl",3,12,"12"),S("db",3,10,"10 each")]]},
 eb:{id:"eb",nm:"Express: core + legs (balance)",k:"express",mins:10,ss:[[S("gs",3,15,"15"),S("db",3,20,"20")],[S("rl",3,10,"10 each"),S("ph",3,0,"30–45 sec")]]}};
 const TRK={"Arms + shoulders":{full:["a1","a2","a3","a4"],exp:["ea","es"]},"Back + posture":{full:["b1","b2","b3","b4"],exp:["ep","el"]}};
+Object.assign(EX,{
+hel:E("Heel Taps","Lie on your back with your knees bent at 90 degrees. Lower one heel toward the floor, tap, and return, alternating sides, keeping your lower back down.","Lower abdominals, hip flexors","Exhale as you lower."),
+rc:E("Reverse Crunch","Lie on your back with your knees bent over your hips. Curl your hips off the floor toward your ribs, then lower slowly.","Lower rectus abdominis","Exhale as you curl up."),
+rt:E("Russian Twists","Sit tilted back with your knees bent and feet low. Rotate your torso side to side, holding your hands together or a dumbbell.","Obliques, transverse abdominis","Exhale on each rotation."),
+sc:E("Suitcase Carry","Hold one dumbbell or a loaded backpack at your side and walk tall without leaning. Switch sides.","Obliques, quadratus lumborum, grip, glute medius","Slow, steady breathing.",30),
+thr:E("Side Plank Thread-Through","From a side plank, reach your top arm under your body and rotate through, then open back up.","Obliques, shoulder stabilizers, thoracic rotators","Exhale as you rotate through."),
+pst:E("Plank Shoulder Taps","From a plank, tap one shoulder with the opposite hand while keeping your hips still.","Core, serratus anterior, shoulders","Exhale with each tap."),
+hbh:E("Hollow Body Hold","Lie on your back, press your lower back down, and lift your arms and legs a few inches off the floor. Hold.","Rectus abdominis, transverse abdominis, hip flexors","Short sips of air. Don’t hold your breath.",25),
+lgr:E("Leg Raises","Lie on your back with your legs straight. Lift them to vertical, then lower slowly without arching your back.","Lower abdominals, hip flexors","Exhale lifting, inhale lowering."),
+tls:E("Tuck L-Sit Hold","Sit with your hands beside your hips. Press down, lift your hips and tucked knees off the floor, and hold.","Hip flexors, abdominals, triceps, lats","Short exhales. Don’t hold your breath.",10),
+b360:E("360 Breathing","Lie on your back with your knees bent. Breathe low into your belly and ribs so they expand in every direction, then slowly exhale.","Diaphragm, transverse abdominis, pelvic floor","Inhale through your nose, then a long, slow exhale."),
+dk:E("Donkey Kicks","On your hands and knees, lift one bent leg toward the ceiling, squeezing your glute, then lower.","Gluteus maximus","Exhale as you lift."),
+wsit:E("Wall Sit","Lean your back on a wall and slide down until your thighs are parallel to the floor. Hold.","Quads, glutes","Slow, steady breathing.",30),
+cr2:E("Calf Raises","Stand tall and rise onto the balls of your feet, pause, and lower slowly.","Gastrocnemius and soleus (calves)","Exhale as you rise."),
+f4:E("Figure-4 Glute Stretch","Lie on your back, cross one ankle over the opposite knee, and pull your legs toward your chest.","Glutes, piriformis","Slow, deep breaths.",30),
+sq2:E("Sumo Squat","Stand with your feet wide and your toes turned out. Sit straight down, then stand.","Quads, glutes, inner thighs","Inhale down, exhale up."),
+gm:E("Good Morning","With a soft knee and your hands behind your head, push your hips back until your torso is nearly parallel to the floor, then stand.","Hamstrings, glutes, lower back","Inhale hinging, exhale standing."),
+su:E("Step-Ups (on a chair)","Step onto a sturdy chair with one foot and stand all the way up, then step down slowly.","Glutes, quads","Exhale as you step up."),
+hw:E("Hamstring Walkouts","Lie on your back with your knees bent and hips lifted. Walk your feet out and back in slowly.","Hamstrings, glutes","Exhale walking out."),
+slgb:E("Single-Leg Glute Bridge","Lie on your back with one foot planted and the other leg lifted. Press through your heel to lift your hips.","Gluteus maximus, hamstrings","Exhale as you lift."),
+hsq:E("Bulgarian Split Squat","Put your back foot on a chair behind you. Lower straight down on your front leg, then stand.","Quads, glutes","Inhale down, exhale up."),
+ht:E("Hip Thrust","Rest your upper back on a couch with your feet planted. Drive your hips up and squeeze your glutes, then lower.","Glutes, hamstrings","Exhale as you drive up."),
+cl:E("Curtsy Lunge","Step one leg back and across behind you, lowering into a lunge, then return.","Glutes, quads, hip abductors","Inhale down, exhale up."),
+slr:E("Side-Lying Leg Raise","Lie on your side with your legs straight. Lift the top leg slowly and lower it.","Gluteus medius","Exhale as you lift."),
+slrdl:E("Single-Leg RDL","Stand on one leg and hinge forward while the other leg reaches back, then stand.","Hamstrings, glutes, stabilizers","Inhale hinging, exhale standing."),
+hfs:E("Hip Flexor Stretch","Kneel on one knee, tuck your pelvis, and gently shift forward.","Hip flexors, quads","Slow, deep breaths.",30),
+hst:E("Standing Hamstring Stretch","Place one heel forward with a straight leg and hinge at your hips.","Hamstrings","Slow, deep breaths.",30)});
+Object.assign(WK,{
+c1:{id:"c1",nm:"Deep core foundation",k:"full",mins:20,ss:[[S("db",3,10,"10 each"),S("bd",3,8,"8 each")],[S("gb",3,15,"15"),S("hel",3,12,"12 each")],[S("sp",3,0,"30 sec each side"),S("rc",3,10,"10")],[S("b360",1,0,"5 slow breaths")]]},
+c2:{id:"c2",nm:"Obliques + waist",k:"full",mins:20,ss:[[S("rt",3,20,"20"),S("sc",3,0,"30 sec each side")],[S("thr",3,8,"8 each"),S("bc",3,20,"20")],[S("mc",3,0,"30 sec"),S("pst",3,16,"16")],[S("cc",1,0,"8 slow")]]},
+c3:{id:"c3",nm:"Strength + compression",k:"full",mins:22,ss:[[S("hbh",3,0,"25 sec"),S("lgr",3,12,"12")],[S("ph",3,0,"30–45 sec"),S("pl",3,12,"12")],[S("tls",3,0,"10 sec"),S("gs",3,12,"12")],[S("pu",3,12,"12"),S("sar",3,12,"12 each")],[S("cpo",2,0,"30 sec")]]},
+c4:{id:"c4",nm:"Balance day: upper body + glutes",k:"full",mins:22,ss:[[S("pu",3,12,"12"),S("sar",3,12,"12 each")],[S("gb",3,15,"15"),S("rdr",3,12,"12")],[S("fp",3,12,"12"),S("ytw",3,8,"8")],[S("ph",3,0,"30–45 sec")]]},
+ec1:{id:"ec1",nm:"Express: core starter",k:"express",mins:10,ss:[[S("db",3,10,"10 each"),S("bd",3,8,"8 each")],[S("sp",3,0,"30 sec each side"),S("rc",3,10,"10")]]},
+ec2:{id:"ec2",nm:"Express: waist definition",k:"express",mins:10,ss:[[S("rt",3,20,"20"),S("bc",3,20,"20")],[S("sc",3,0,"30 sec each side"),S("thr",3,8,"8 each")]]},
+l1:{id:"l1",nm:"Squat + glute foundation",k:"full",mins:20,ss:[[S("gs",3,15,"15"),S("gb",3,15,"15")],[S("rl",3,10,"10 each"),S("dk",3,12,"12 each")],[S("wsit",3,0,"30 sec"),S("cr2",3,20,"20")],[S("f4",2,0,"30 sec each side")]]},
+l2:{id:"l2",nm:"Hinge + hamstrings",k:"full",mins:20,ss:[[S("rdl",3,12,"12"),S("slgb",3,10,"10 each")],[S("sq2",3,15,"15"),S("gm",3,12,"12")],[S("su",3,10,"10 each"),S("hw",3,8,"8")],[S("hst",2,0,"30 sec")]]},
+l3:{id:"l3",nm:"Single-leg strength",k:"full",mins:22,ss:[[S("hsq",3,8,"8 each"),S("ht",3,12,"12")],[S("cl",3,10,"10 each"),S("slr",3,15,"15 each")],[S("slrdl",3,8,"8 each"),S("cr2",3,20,"20")],[S("pu",3,12,"12"),S("sar",3,12,"12 each")],[S("hfs",2,0,"30 sec each side")]]},
+l4:{id:"l4",nm:"Balance day: upper body + core",k:"full",mins:22,ss:[[S("pu",3,12,"12"),S("sar",3,12,"12 each")],[S("fp",3,12,"12"),S("rdr",3,12,"12")],[S("ph",3,0,"30–45 sec"),S("db",3,10,"10 each")]]},
+lg1:{id:"lg1",nm:"Express: glute pump",k:"express",mins:10,ss:[[S("gb",3,15,"15"),S("dk",3,12,"12 each")],[S("ht",3,12,"12"),S("slr",3,15,"15 each")]]},
+lg2:{id:"lg2",nm:"Express: squat burner",k:"express",mins:10,ss:[[S("gs",3,15,"15"),S("wsit",3,0,"30 sec")],[S("rl",3,10,"10 each"),S("cr2",3,20,"20")]]},
+eu:{id:"eu",nm:"Express: upper body (balance)",k:"express",mins:10,ss:[[S("pu",3,12,"12"),S("sar",3,12,"12 each")],[S("fp",3,12,"12"),S("rdr",3,12,"12")]]},
+euc:{id:"euc",nm:"Express: upper body + core (balance)",k:"express",mins:10,ss:[[S("pu",3,12,"12"),S("sar",3,12,"12 each")],[S("db",3,10,"10 each"),S("ph",3,0,"30–45 sec")]]},
+elu:{id:"elu",nm:"Express: legs + upper body (balance)",k:"express",mins:10,ss:[[S("gs",3,15,"15"),S("pu",3,12,"12")],[S("rl",3,10,"10 each"),S("sar",3,12,"12 each")]]}});
+TRK["Core + waist"]={full:["c1","c2","c3","c4"],exp:["ec1","ec2"]};TRK["Lower body + glutes"]={full:["l1","l2","l3","l4"],exp:["lg1","lg2"]};
+function balId(f){const c=x=>f.includes(x),low=c("Lower body + glutes"),core=c("Core + waist");return low?(core?"eu":"euc"):(core?"elu":"eb")}
+
 let PG={},LOG=[],ACT=null,SS=null,DN=null;const TM={};
 const fresh=a=>a&&a.started_at&&Date.now()-new Date(a.started_at).getTime()<864e5;
 function wl(){const a=PL&&PL.answers;if(!a)return{full:[],exp:[],soon:[]};const four=a.days==="4 days"||a.days==="5 or more",fs=a.foc.filter(f=>TRK[f]),soon=a.foc.filter(f=>!TRK[f]);let full=[],exp=[];
 if(fs.length===1){const t=TRK[fs[0]];full=t.full.slice(0,four?4:3);exp=[t.exp[0],t.exp[1]]}else if(fs.length===2){const m=TRK[fs[0]],s=TRK[fs[1]];full=[m.full[0],m.full[1],s.full[0]];if(four)full.push(m.full[3]);exp=[m.exp[0],s.exp[0]]}
-if(fs.length)exp.push("eb");return{full:full.map(i=>WK[i]),exp:exp.map(i=>WK[i]),soon}}
+if(fs.length)exp.push(balId(a.foc));return{full:full.map(i=>WK[i]),exp:exp.map(i=>WK[i]),soon}}
 function nextW(){const a=PL&&PL.answers,{full,exp}=wl();if(!a||!(full.length||exp.length))return null;const short=/^(5|10)/.test(a.time)||a.goal.startsWith("Build a habit")||a.days==="It varies",list=short?exp:full,last=id=>{const e=LOG.find(x=>x.workout_id===id);return e?new Date(e.created_at).getTime():0};return[...list].sort((x,y)=>last(x.id)-last(y.id))[0]}
 const mon=t=>{const d=new Date(t);d.setDate(d.getDate()-((d.getDay()+6)%7));d.setHours(0,0,0,0);return d.getTime()};
 function stats(){const m0=mon(Date.now()),has=k=>LOG.some(e=>mon(new Date(e.created_at).getTime())===k);let k=m0,streak=0;if(!has(k))k=mon(k-2592e5);while(has(k)){streak++;k=mon(k-2592e5)}
